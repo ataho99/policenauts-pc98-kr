@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폴리스너츠 PC-98 한글판 0.9.0</title>
+<style>
+:root{--bg:#0a0a16;--panel:#13132a;--line:#2a2a4c;--fg:#eceaf6;--mut:#a3a0c0;--gold:#f0a81e;--ok:#6fdc9a;--bad:#ff8d80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ko] .en,html[lang=en] .ko{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--gold)}
+.top{position:absolute;right:20px;top:16px;z-index:3;display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;background:#0a0a16cc;padding:3px}
+.top button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:4px 14px;background:none;color:var(--mut);cursor:pointer}
+html[lang=ko] #bKo,html[lang=en] #bEn{background:var(--gold);color:#1a1200;font-weight:700}
+.hero{position:relative;padding:72px 0 44px;background:radial-gradient(900px 420px at 70% 0,#2b1c58 0,transparent 70%),radial-gradient(700px 380px at 10% 20%,#142a5c 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+h1{font-size:44px;line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}h1 small{display:block;font-size:17px;font-weight:500;color:var(--gold);letter-spacing:.02em;margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 20px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}.pills li{font-size:13px;border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:4px 12px}
+.cta{display:inline-block;background:var(--gold);color:#1a1200;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 24px}
+.shot{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000;border-radius:8px;border:1px solid var(--line)}
+.hero .shot{box-shadow:0 24px 70px #000a}
+section{padding:46px 0}h2{font-size:27px;margin:0 0 6px;letter-spacing:-.01em}.s{color:var(--mut);margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{margin:14px 0 4px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center;margin-bottom:20px}.wide h3{font-size:23px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stage{position:relative;background:#000;border-radius:8px;border:1px solid var(--line);overflow:hidden}.stage img{display:block;width:100%;height:auto;image-rendering:pixelated}.stage .band{position:absolute;left:0;bottom:0;opacity:0}.stage .band.on{opacity:1}
+.tl{height:3px;background:var(--line)}.tl i{display:block;height:100%;width:0;background:var(--gold)}
+.num{display:flex;gap:26px;margin-top:18px}.num b{display:block;font-size:28px;color:var(--gold);line-height:1.2}.num span{font-size:13px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px;padding:0;list-style:none;counter-reset:n}.steps li{counter-increment:n;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.steps li:before{content:counter(n);display:block;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1200;font-weight:700;text-align:center;line-height:28px;margin-bottom:8px}
+.drop{border:2px dashed #4a4a80;border-radius:14px;padding:30px 16px;text-align:center;color:var(--mut)}.drop.on{border-color:var(--gold);color:var(--fg)}
+label.btn,button.btn{font:inherit;display:inline-block;border:1px solid var(--line);background:#ffffff12;color:var(--fg);border-radius:10px;padding:9px 18px;cursor:pointer;margin-top:10px}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label.btn:focus-within,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.need{list-style:none;margin:16px 0;padding:0}.need li{display:flex;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;align-items:center}.need .dot{width:11px;height:11px;border-radius:50%;background:#4a4a70;flex:none}.need .have .dot{background:var(--ok)}.need .fail .dot{background:var(--bad)}.need code{font-size:14px}.need span.r{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
+#go{background:var(--gold);color:#1a1200;font-weight:700;border:0;font-size:17px;padding:12px 28px}#go:disabled{opacity:.35;cursor:default}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:18px 0 6px}.bar i{display:block;height:100%;width:0;background:var(--gold)}#phase{font-size:14px;color:var(--mut)}#msg{margin-top:10px}#msg.bad{color:var(--bad)}
+.res{border-color:var(--ok);margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}td code{word-break:break-all}.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:6px}
+.src{text-align:center;background:linear-gradient(120deg,#1a1440,#10203e);border:1px solid var(--line);border-radius:14px;padding:26px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:28px 0 50px}footer p{margin:0 0 8px}
+@media(max-width:760px){.hero{padding:64px 0 30px}.hero .wrap,.wide,.two{grid-template-columns:minmax(0,1fr)}.grid,.steps{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}section{padding:34px 0}.need li{flex-wrap:wrap}.need span.r{margin-left:23px;text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><button id="bKo" type="button">한국어</button><button id="bEn" type="button">English</button></div>
+<header class="hero"><div class="wrap">
+<div>
+<h1 class="ko"><small>코지마 히데오 감독 작품 · PC-98</small>폴리스너츠 한글판</h1>
+<h1 class="en"><small>A Hideo Kojima game · PC-98</small>Policenauts Korean Patch</h1>
+<p class="lead ko">25년을 건너 돌아온 우주 경찰의 이야기를 한글로.<br>대사와 메뉴는 물론, 음성에도 자막이 나옵니다.</p>
+<p class="lead en">The full PC-98 game in Korean, with timed subtitles for its voice acting.</p>
+<ul class="pills"><li>PC-98</li><li class="ko">한글판 0.9.0</li><li class="en">Version 0.9.0</li><li class="ko">음성 자막</li><li class="en">Voice subtitles</li><li class="ko">브라우저에서 바로 제작</li><li class="en">Built in your browser</li><li class="ko">파일은 어디로도 전송되지 않음</li><li class="en">Nothing is uploaded</li></ul>
+<a class="cta ko" href="#make">한글판 만들기</a><a class="cta en" href="#make">Build the game</a>
+</div>
+<img class="shot" src="{{hero}}" width="512" height="256" alt="Policenauts">
+</div></header>
+
+<section><div class="wrap">
+<h2 class="ko">이 판에서 달라지는 것</h2><h2 class="en">What the patch adds</h2>
+<p class="s ko">모두 0.9.0에서 찍은 게임 화면입니다.</p><p class="s en">All pictures are taken from version 0.9.0.</p>
+<div class="card wide">
+<div><div class="stage" id="stage"><img src="{{phone}}" width="512" height="328" alt="">{{bands}}</div><div class="tl"><i id="tl"></i></div></div>
+<div><h3 class="ko">음성이 자막으로 나옵니다</h3><h3 class="en">Subtitles for the voices</h3>
+<p class="ko">원작에는 글 없이 목소리만 나오는 장면이 많습니다. 자동응답기 메시지, 안내 방송, 혼잣말까지 말에 맞춰 화면 아래에 한글이 뜹니다. 왼쪽 자막은 게임에서 뜨는 때 그대로 움직입니다.</p>
+<p class="en">Many scenes in the original have speech and no text. This patch draws Korean subtitles below the picture, in time with each line. The example on the left runs with the real in-game timing.</p>
+<div class="num"><div><b>{{nline}}</b><span class="ko">줄마다 맞춘 자막</span><span class="en">timed lines</span></div><div><b>{{nclip}}</b><span class="ko">음성</span><span class="en">voice clips</span></div></div></div>
+</div>
+<div class="grid">
+<div class="card"><img class="shot" src="{{credit}}" width="512" height="328" loading="lazy" alt=""><h3 class="ko">오프닝 크레딧</h3><h3 class="en">Opening credits</h3><p class="ko">그림으로 들어 있던 이름과 직함도 한글로 다시 그렸습니다.</p><p class="en">Names and roles, originally drawn as pictures, are redrawn in Korean.</p></div>
+<div class="card"><img class="shot" src="{{talk}}" width="512" height="328" loading="lazy" alt=""><h3 class="ko">대사 전체</h3><h3 class="en">Full script</h3><p class="ko">15,000문장이 넘는 대사와 이름표를 옮겼습니다.</p><p class="en">More than 15,000 sentences, including name tags.</p></div>
+<div class="card"><img class="shot" src="{{news}}" width="512" height="328" loading="lazy" alt=""><h3 class="ko">신문과 문서</h3><h3 class="en">Newspapers and documents</h3><p class="ko">그림 속 기사 제목까지 한글입니다.</p><p class="en">Headlines inside the artwork are in Korean too.</p></div>
+<div class="card"><img class="shot" src="{{font}}" width="512" height="328" loading="lazy" alt=""><h3 class="ko">또렷한 글꼴</h3><h3 class="en">A crisp typeface</h3><p class="ko">탕바 글꼴을 PC-98 화면에 맞게 다듬었습니다. 아래는 세 배로 키운 모습입니다.</p><p class="en">Tangba, tuned for the PC-98 screen. The lower half is shown at three times its size.</p></div>
+</div></div></section>
+
+<section id="make"><div class="wrap">
+<h2 class="ko">한글판 만들기</h2><h2 class="en">Build it</h2>
+<p class="s ko">하드와 CD는 한 짝입니다. 여기서 만든 두 파일을 꼭 함께 쓰세요. PC의 크롬이나 엣지에서 만드세요. 완성된 zip은 676MB입니다.</p><p class="s en">The hard disk and the CD belong together. Always use both files made here. Use Chrome or Edge on a PC. The finished zip is 676 MB.</p>
+<ol class="steps"><li><span class="ko">원본 zip 두 개를 아래에 넣습니다. 풀어 둔 파일도 됩니다.</span><span class="en">Add the two original zip files below. Extracted files work too.</span></li><li><span class="ko">「한글판 만들기」를 누릅니다. 1분쯤 걸립니다.</span><span class="en">Press “Build the game”. It takes about a minute.</span></li><li><span class="ko">만들어진 zip을 받아 폴더째 풀어 씁니다.</span><span class="en">Save the finished zip and extract the folder.</span></li></ol>
+<div class="card">
+<div class="drop" id="drop"><span class="ko">여기로 파일을 끌어다 놓으세요</span><span class="en">Drop the files here</span><br><label class="btn"><span class="ko">파일 고르기</span><span class="en">Choose files</span><input id="files" type="file" multiple></label></div>
+<ul class="need"><li id="nCd"><i class="dot"></i><code>Policenauts [CD].zip</code><span class="r ko">CD 이미지</span><span class="r en">CD image</span></li><li id="nHd"><i class="dot"></i><code>Policenauts [HD] [for Neko Project II].zip</code><span class="r ko">하드 이미지</span><span class="r en">Hard disk image</span></li></ul>
+<button id="go" class="btn" type="button" disabled><span class="ko">한글판 만들기</span><span class="en">Build the game</span></button>
+<div class="bar"><i id="bar"></i></div><div id="phase" aria-live="polite"></div><div id="msg" role="status"></div>
+<div class="card res" id="res" hidden><h3 class="ko" style="margin-top:0">다 만들었습니다</h3><h3 class="en" style="margin-top:0">Done</h3><p id="resTxt"></p><p style="margin:12px 0"><a class="cta" id="dl" href="#"></a></p><button class="btn" id="clean" type="button"><span class="ko">받은 뒤 임시 파일 지우기</span><span class="en">Delete the temporary file after saving</span></button></div>
+</div>
+</div></section>
+
+<section><div class="wrap two">
+<div class="card"><h3 class="ko" style="margin-top:0">켜는 법</h3><h3 class="en" style="margin-top:0">How to play</h3>{{howto}}{{req}}</div>
+<div class="card"><h3 class="ko" style="margin-top:0">잘 안 될 때</h3><h3 class="en" style="margin-top:0">If something goes wrong</h3>{{trouble}}</div>
+</div><div class="wrap" style="margin-top:20px"><div class="card tw"><table>
+<tr><th><span class="ko">파일</span><span class="en">File</span></th><th><span class="ko">크기</span><span class="en">Size</span></th><th>sha1</th></tr>{{hashes}}</table></div></div></section>
+
+<section><div class="wrap"><div class="src"><p class="ko" style="margin:0">음성 자막을 그려 주는 소스와 싱크 표도 정리되는 대로 <a href="https://github.com/ataho99/policenauts-pc98-kr">저장소</a>에 공개합니다.</p><p class="en" style="margin:0">The subtitle renderer and the timing table will be published in the <a href="https://github.com/ataho99/policenauts-pc98-kr">repository</a> once they are tidied up.</p></div></div></section>
+
+<footer><div class="wrap">
+<p class="ko"><b><a href="https://litt.ly/smash99">💖 후원</a></b> · <b><a href="https://ko-fi.com/smash99">☕ Ko-fi</a></b> — 도구 개발을 돕습니다. 게임 파일은 배포하지 않습니다.</p>
+<p class="en"><b><a href="https://ko-fi.com/smash99">☕ Support on Ko-fi</a></b> — Supports tool development. Game files are not distributed.</p>
+<p class="ko">글꼴: 탕바 © 2025 Monad ABXY, 바탕 © 2024 The Batang and Gungsuh Project Authors — SIL Open Font License 1.1</p>
+<p class="en">Typeface: Tangba © 2025 Monad ABXY, based on Batang © 2024 The Batang and Gungsuh Project Authors — SIL Open Font License 1.1</p>
+<p class="ko">비공식 팬 번역입니다. 원작의 권리는 코나미에 있습니다.</p><p class="en">Unofficial fan translation. The original game belongs to Konami.</p>
+</div></footer>
+
+<script id="wsrc" type="text/plain">/*__WORKER__*/</script>
+<script id="pkg" type="text/plain">/*__PKG__*/</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, root = document.documentElement, files = [], w = null, busy = false, url = null, last = null, TM = {{times}};
+  var T = {
+    ko: { hd: '하드를 고치는 중', copy: 'CD를 확인하는 중', cd: 'CD를 고치는 중', verify: '다 된 것을 확인하는 중', ready: '두 파일을 찾았습니다.', dl: '한글판 받기', got: '결과가 0.9.0과 똑같은지 해시로 확인했습니다.', alone: ' 원본 zip에 있던 Policenauts.ccd와 Policenauts.sub를 같은 폴더에 넣어 주세요.', missing: '이 파일이 더 필요합니다: ', cdn: 'CD 이미지 Policenauts.img (629,421,072바이트)', hdn: '하드 이미지 Policenauts [for Neko Project II].hdi (20,955,136바이트)', hash: '크기는 맞지만 내용이 다른 파일입니다. 아래 표의 원본 sha1과 맞는지 확인해 주세요: ', result: '결과가 맞지 않아 멈췄습니다. 다시 해 보고, 또 그러면 알려 주세요.', space: '디스크 자리가 모자랍니다. 1.5GB쯤 비우고 다시 해 주세요.', opfs: '이 브라우저에서는 되지 않습니다. 크롬이나 엣지에서 열어 주세요.', zip: 'zip을 읽지 못했습니다. 풀어서 넣어 주세요: ', other: '멈췄습니다: ', already: '이미 한글판입니다. 원본 파일을 넣어 주세요.', cleaned: '임시 파일을 지웠습니다.' },
+    en: { hd: 'Patching the hard disk', copy: 'Checking the CD', cd: 'Patching the CD', verify: 'Verifying the result', ready: 'Both files found.', dl: 'Save the Korean version', got: 'The result matches version 0.9.0 (checked by hash).', alone: ' Put Policenauts.ccd and Policenauts.sub from the original zip in the same folder.', missing: 'This file is still needed: ', cdn: 'CD image Policenauts.img (629,421,072 bytes)', hdn: 'hard disk image Policenauts [for Neko Project II].hdi (20,955,136 bytes)', hash: 'The size is right but the content differs. Please compare it with the original sha1 in the table below: ', result: 'The result did not match, so nothing was saved. Try again, and let us know if it repeats.', space: 'Not enough disk space. Free about 1.5 GB and try again.', opfs: 'This browser cannot do it. Please use Chrome or Edge.', zip: 'Could not read the zip. Extract it and add the files: ', other: 'Stopped: ', already: 'This file is already patched. Please add the original.', cleaned: 'Temporary file deleted.' }
+  };
+  function t(k) { return T[root.lang][k]; }
+  function lang(l) { root.lang = l; try { localStorage.setItem('pn', l); } catch (e) { } document.title = l === 'ko' ? '폴리스너츠 PC-98 한글판 0.9.0' : 'Policenauts PC-98 Korean Patch 0.9.0'; if (last) last(); }
+  $('bKo').onclick = function () { lang('ko'); }; $('bEn').onclick = function () { lang('en'); };
+  var sv = null; try { sv = localStorage.getItem('pn'); } catch (e) { } lang(sv || (/^ko/i.test(navigator.language) ? 'ko' : 'en'));
+  function say(f, bad) { last = function () { $('msg').textContent = f(); $('msg').className = bad ? 'bad' : ''; }; last(); }
+  function names(v) { return [!v.cd && t('cdn'), !v.hd && t('hdn')].filter(Boolean).join(', '); }
+  function mk() { var u = URL.createObjectURL(new Blob([$('wsrc').textContent], { type: 'text/javascript' })); var x = new Worker(u); x.onmessage = on; x.onerror = function (e) { on({ data: { t: 'err', code: 'other', v: {}, text: e.message } }); }; return x; }
+  function mark(id, c) { $(id).className = c; }
+  function on(e) {
+    var m = e.data;
+    if (m.t === 'found') { mark('nCd', m.cd ? 'have' : ''); mark('nHd', m.hd ? 'have' : ''); if (!busy) { $('go').disabled = !(m.cd && m.hd); if (m.cd && m.hd) say(function () { return t('ready'); }); } }
+    else if (m.t === 'prog') { $('bar').style.width = (m.done / m.total * 100).toFixed(1) + '%'; $('phase').textContent = t(m.phase) + ' ' + Math.floor(m.done / m.total * 100) + '%'; }
+    else if (m.t === 'cleaned') { $('res').hidden = true; say(function () { return t('cleaned'); }); }
+    else if (m.t === 'err') {
+      if (m.code === 'missing') { if (files.length) say(function () { return t('missing') + names(m.v); }, busy); }
+      else { if (m.code === 'hash') mark(m.v.what === 'cd' ? 'nCd' : 'nHd', 'fail'); say(function () { return m.code === 'hash' ? t('hash') + t(m.v.what + 'n') : m.code === 'zip' ? t('zip') + (m.v.name || '') : m.code === 'other' ? t('other') + m.text : t(m.code); }, true); }
+      if (busy) { busy = false; $('go').disabled = false; document.body.dataset.state = 'error'; $('phase').textContent = ''; }
+    } else if (m.t === 'done') {
+      navigator.storage.getDirectory().then(function (r) { return r.getFileHandle(m.name); }).then(function (h) { return h.getFile(); }).then(function (f) {
+        if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); var a = $('dl'); a.href = url; a.download = m.name; $('res').hidden = false; busy = false; $('go').disabled = false; $('phase').textContent = ''; $('msg').textContent = '';
+        last = function () { a.textContent = t('dl') + ' (' + Math.round(m.size / 1e6) + ' MB)'; $('resTxt').textContent = t('got') + (m.extra ? '' : t('alone')); }; last(); window.__result = m; document.body.dataset.state = 'done';
+      });
+    }
+  }
+  function add(l) { if (busy) return; for (var i = 0; i < l.length; i++) files.push(l[i]); if (!w) w = mk(); w.postMessage({ t: 'check', files: files, pkg: $('pkg').textContent.trim() }); }
+  $('files').onchange = function (e) { add(e.target.files); e.target.value = ''; };
+  var d = $('drop'); ['dragenter', 'dragover'].forEach(function (k) { d.addEventListener(k, function (e) { e.preventDefault(); d.classList.add('on'); }); }); ['dragleave', 'drop'].forEach(function (k) { d.addEventListener(k, function (e) { e.preventDefault(); d.classList.remove('on'); }); }); d.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
+  $('go').onclick = function () { busy = true; this.disabled = true; $('res').hidden = true; $('msg').textContent = ''; last = null; document.body.dataset.state = 'running'; w.postMessage({ t: 'run', files: files, pkg: $('pkg').textContent.trim() }); };
+  $('clean').onclick = function () { if (!busy) w.postMessage({ t: 'clean' }); };
+  var b = document.querySelectorAll('#stage .band'), L = TM[TM.length - 1] + 1.8, t0 = performance.now(), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function show(s) { var k = -1; for (var i = 0; i < TM.length; i++) if (s >= TM[i]) k = i; for (i = 0; i < b.length; i++) b[i].classList.toggle('on', i === k); $('tl').style.width = (s / L * 100) + '%'; }
+  if (still) show(TM[0]); else setInterval(function () { show(((performance.now() - t0) / 1000 + TM[0] - .6) % L); }, 50);
+  document.body.dataset.state = 'ready';
+})();
+</script>
+</body>
+</html>
