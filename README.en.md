@@ -45,7 +45,7 @@ Files are read inside your browser and are never uploaded. About 1.5 GB of free 
 
 1. Get [Kyuhachi X](https://github.com/ataho99/kyuhachi-x/releases/latest) 0.8.2 or later.
 2. **Extract** the zip and put the whole folder into the games folder: `games\` on Windows, `Kyuhachi/games` in internal storage on Android.
-3. Pick the game under **Select game**. If it is not listed, use **+ Add game > Rescan game folder**.
+3. Pick the game under **Select game**. If it is not listed, use **+ Add game > Refresh list**. On Android this is needed once after installing.
 
 There is no disk to insert by hand. Do not keep the original CD or another hard disk image in the same folder, and do not delete `game.ini`. Put a newer version into a new folder.
 
