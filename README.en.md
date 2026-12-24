@@ -39,7 +39,7 @@ The script, the menus, and timed subtitles for the voice acting.
 2. Add the two original zip files, `Policenauts [CD].zip` and `Policenauts [HD] [for Neko Project II].zip`. The extracted `.img` and `.hdi` work too.
 3. Press “Build the game” and save the finished zip (676 MB).
 
-Files are read inside your browser and are never uploaded. About 1.5 GB of free disk space is needed.
+Files are read inside your browser and are never uploaded. Only the number of builds is counted. About 1.5 GB of free disk space is needed.
 
 ## Play
 

@@ -85,6 +85,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
 <button id="go" class="btn" type="button" disabled><span class="ko">한글판 만들기</span><span class="en">Build the game</span></button>
 <div class="bar"><i id="bar"></i></div><div id="phase" aria-live="polite"></div><div id="msg" role="status"></div>
 <div class="card res" id="res" hidden><h3 class="ko" style="margin-top:0">다 만들었습니다</h3><h3 class="en" style="margin-top:0">Done</h3><p id="resTxt"></p><p style="margin:12px 0"><a class="cta" id="dl" href="#"></a></p><button class="btn" id="clean" type="button"><span class="ko">받은 뒤 임시 파일 지우기</span><span class="en">Delete the temporary file after saving</span></button></div>
+<p class="ko" style="margin:16px 0 0;font-size:14px;color:var(--mut)">파일은 이 브라우저 안에서만 읽고 어디로도 보내지 않습니다. 만든 횟수만 셉니다.</p><p class="en" style="margin:16px 0 0;font-size:14px;color:var(--mut)">Your files stay in this browser and are never uploaded. Only the number of builds is counted.</p><p id="count" style="margin:4px 0 0;font-size:14px;color:var(--mut)" hidden></p>
 </div>
 </div></section>
 
@@ -114,7 +115,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     en: { hd: 'Patching the hard disk', copy: 'Checking the CD', cd: 'Patching the CD', verify: 'Verifying the result', ready: 'Both files found.', dl: 'Save the Korean version', got: 'The result matches version 0.9.0 (checked by hash).', alone: ' Put Policenauts.ccd and Policenauts.sub from the original zip in the same folder.', missing: 'This file is still needed: ', cdn: 'CD image Policenauts.img (629,421,072 bytes)', hdn: 'hard disk image Policenauts [for Neko Project II].hdi (20,955,136 bytes)', hash: 'The size is right but the content differs. Please compare it with the original sha1 in the table below: ', result: 'The result did not match, so nothing was saved. Try again, and let us know if it repeats.', space: 'Not enough disk space. Free about 1.5 GB and try again.', opfs: 'This browser cannot do it. Please use Chrome or Edge.', zip: 'Could not read the zip. Extract it and add the files: ', other: 'Stopped: ', already: 'This file is already patched. Please add the original.', cleaned: 'Temporary file deleted.' }
   };
   function t(k) { return T[root.lang][k]; }
-  function lang(l) { root.lang = l; try { localStorage.setItem('pn', l); } catch (e) { } document.title = l === 'ko' ? '폴리스너츠 PC-98 한글판 0.9.0' : 'Policenauts PC-98 Korean Patch 0.9.0'; if (last) last(); }
+  function lang(l) { root.lang = l; try { localStorage.setItem('pn', l); } catch (e) { } document.title = l === 'ko' ? '폴리스너츠 PC-98 한글판 0.9.0' : 'Policenauts PC-98 Korean Patch 0.9.0'; if (last) last(); count(); }
   $('bKo').onclick = function () { lang('ko'); }; $('bEn').onclick = function () { lang('en'); };
   var sv = null; try { sv = localStorage.getItem('pn'); } catch (e) { } lang(sv || (/^ko/i.test(navigator.language) ? 'ko' : 'en'));
   function say(f, bad) { last = function () { $('msg').textContent = f(); $('msg').className = bad ? 'bad' : ''; }; last(); }
@@ -133,7 +134,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     } else if (m.t === 'done') {
       navigator.storage.getDirectory().then(function (r) { return r.getFileHandle(m.name); }).then(function (h) { return h.getFile(); }).then(function (f) {
         if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); var a = $('dl'); a.href = url; a.download = m.name; $('res').hidden = false; busy = false; $('go').disabled = false; $('phase').textContent = ''; $('msg').textContent = '';
-        last = function () { a.textContent = t('dl') + ' (' + Math.round(m.size / 1e6) + ' MB)'; $('resTxt').textContent = t('got') + (m.extra ? '' : t('alone')); }; last(); window.__result = m; document.body.dataset.state = 'done';
+        last = function () { a.textContent = t('dl') + ' (' + Math.round(m.size / 1e6) + ' MB)'; $('resTxt').textContent = t('got') + (m.extra ? '' : t('alone')); }; last(); tally(); window.__result = m; document.body.dataset.state = 'done';
       });
     }
   }
@@ -145,6 +146,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
   var b = document.querySelectorAll('#stage .band'), L = TM[TM.length - 1] + 1.8, t0 = performance.now(), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function show(s) { var k = -1; for (var i = 0; i < TM.length; i++) if (s >= TM[i]) k = i; for (i = 0; i < b.length; i++) b[i].classList.toggle('on', i === k); $('tl').style.width = (s / L * 100) + '%'; }
   if (still) show(TM[0]); else setInterval(function () { show(((performance.now() - t0) / 1000 + TM[0] - .6) % L); }, 50);
+  // 만든 횟수: 끝까지 만들어졌을 때 릴리즈의 작은 파일을 한 번 부르고, 깃허브가 센 숫자를 보여 준다. 막혀도 만들기에는 아무 영향이 없다
+  var REPO = 'ataho99/policenauts-pc98-kr', CNT = 'web-count.txt', total = 0;
+  function tally() { if (location.hostname !== 'ataho99.github.io') return; try { fetch('https://github.com/' + REPO + '/releases/latest/download/' + CNT, { mode: 'no-cors', cache: 'no-store' }).catch(function () { }); } catch (e) { } }
+  function count() { $('count').hidden = !total; if (total) $('count').textContent = root.lang === 'ko' ? '지금까지 ' + total.toLocaleString() + '번 만들어졌습니다.' : 'Built ' + total.toLocaleString() + (total === 1 ? ' time so far.' : ' times so far.'); }
+  try { fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { l.forEach(function (r) { r.assets.forEach(function (a) { if (a.name === CNT) total += a.download_count; }); }); count(); }).catch(function () { }); } catch (e) { }
   document.body.dataset.state = 'ready';
 })();
 </script>
