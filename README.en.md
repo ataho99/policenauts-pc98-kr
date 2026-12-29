@@ -10,7 +10,7 @@ The script, the menus, and timed subtitles for the voice acting.
 
 [한국어](README.md) · English
 
-![Voice subtitles](docs/img/0.9.0_음성자막_전언듣기.png)
+![Voice subtitles](docs/img/0.9.1_음성자막_전언듣기.png)
 
 **[▶ Build it in your browser](https://ataho99.github.io/policenauts-pc98-kr/)**
 
@@ -23,13 +23,17 @@ The script, the menus, and timed subtitles for the voice acting.
 ## What is in this repository
 
 - `web/`: the browser patcher. It unpacks the original script blocks, applies the differences and packs them again.
-- The subtitle renderer and the timing table (4,637 lines) will be published here once they are tidied up.
+- The subtitle renderer and the timing table (5,056 lines) will be published here once they are tidied up.
 
 ## What is translated
 
-- The full script (more than 15,000 sentences), name tags, menus and choices
-- Subtitles for scenes that only had speech in the original
-- Text inside pictures: opening credits, newspaper headlines, documents
+- The script (more than 15,000 sentences), name tags, menus and choices
+- Subtitles for scenes that only had speech in the original: 5,056 lines across 1,150 voice clips. Version 0.9.0 was missing them in the shootouts, the chase and the final fight; 0.9.1 fills those in
+- The opening: credits are redrawn in Korean, and newspaper headlines appear in Korean below the picture
+
+| | |
+|---|---|
+| ![Chase](docs/img/0.9.1_추격.png) | ![EMPS](docs/img/0.9.1_EMPS.png) |
 
 ## Build
 
@@ -43,20 +47,31 @@ Files are read inside your browser and are never uploaded. Only the number of bu
 
 ## Play
 
-1. Get [Kyuhachi X](https://github.com/ataho99/kyuhachi-x/releases/latest) 0.8.2 or later.
+1. Get [Kyuhachi X](https://github.com/ataho99/kyuhachi-x/releases/latest) 0.8.3 or later.
 2. **Extract** the zip and put the whole folder into the games folder: `games\` on Windows, `Kyuhachi/games` in internal storage on Android.
-3. Pick the game under **Select game**. If it is not listed, use **+ Add game > Refresh list**. On Android this is needed once after installing.
+3. Pick the game under **Select game**. If it is not listed, use **+ Add game > Refresh list**.
 
-There is no disk to insert by hand. Do not keep the original CD or another hard disk image in the same folder, and do not delete `game.ini`. Put a newer version into a new folder.
+There is no disk to insert by hand. Do not keep the original CD or another hard disk image in the same folder, and do not delete `game.ini`. After saving in the game, leave with **To main menu** in the app.
 
-Subtitles were timed in Kyuhachi X. In other emulators, boot from the hard disk image with the CD image inserted.
+### Coming from 0.9.0?
+
+With Kyuhachi X 0.8.3 or later you can move your saves to the new version. Copy **every file** from the new zip over the ones in your Policenauts folder, pick the game, and follow these steps.
+
+1. Take your saves out with **Save data > Files on disk > Take out all changed files**.
+2. Choose **This game > Reset disks (deletes saves)**. **This deletes the saves made inside the game, so check that step 1 worked first.**
+3. Put the files back in **Files on disk**.
+4. Start the game with **From start** and load your save inside the game. Do not choose **Continue** for a place saved before the move: it brings the old disk back, and the saves you moved will not be there.
+
+To start over instead, add the new folder next to the old one. Your old folder and its saves stay as they are.
+
+Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tested.
 
 ## Requirements
 
 | | |
 |---|---|
 | Build | Chrome or Edge on a PC, 1.5 GB free |
-| Play | Kyuhachi X 0.8.2 or later (Windows, Android) |
+| Play | Kyuhachi X 0.8.3 or later (Windows, Android) |
 | Display | 640×400, 16 colours |
 | Voices | PC-9801-86 sound board |
 | Controls | Mouse |
@@ -67,7 +82,7 @@ Subtitles were timed in Kyuhachi X. In other emulators, boot from the hard disk 
 - **「ＣＤが使用できません！」 appears**: the CD is missing or a file was renamed.
 - **Only `A:\>` on a black screen**: the hard disk is still the original, or the zip was not extracted. Extract the zip you built.
 - **Names in the opening are in Japanese**: the CD is still the original. Use the one you built.
-- **The mouse does not move**: use **Select game > + Add game > Set game folder** and choose the folder that holds the game.
+- **The mouse does not move**: on Windows, click the game screen once. On Android, slide your finger on the screen like a trackpad.
 - **A strange line**: paste that one line into an [issue](https://github.com/ataho99/policenauts-pc98-kr/issues).
 
 ## File check
@@ -76,8 +91,8 @@ Subtitles were timed in Kyuhachi X. In other emulators, boot from the hard disk 
 |---|---|---|
 | Original CD `Policenauts.img` | 629,421,072 | `56c1c2f5d4fdbcb7e282da37842bb854e7d53a38` |
 | Original hard disk `Policenauts [for Neko Project II].hdi` | 20,955,136 | `d061ceec64e4d4b55cd89d16086aea8376dc7e52` |
-| Korean CD `Policenauts.img` | 629,421,072 | `1271f3277cbe9cb91595cd08f7ead20f2b19ace0` |
-| Korean hard disk `Policenauts.hdi` | 20,955,136 | `4048d96b2a6fbd40bc2993217f1669190bd82afa` |
+| Korean CD `Policenauts.img` | 629,421,072 | `7b471e28f396719e703d27a06dd4091f3ffc4c35` |
+| Korean hard disk `Policenauts.hdi` | 20,955,136 | `5221bf499cbc779b8615929a58c45351d8dbae1c` |
 
 ## Typeface and rights
 

@@ -2,7 +2,7 @@
 // 앞에 pnlib.js 와 apply.js 가 붙어서 한 덩어리로 들어간다. 바깥으로 나가는 요청 없음.
 'use strict';
 (function () {
-    const post = (m) => self.postMessage(m), DIR = 'Policenauts_KR_0.9.0/', OUTZIP = 'Policenauts_KR_0.9.0.zip';
+    const post = (m) => self.postMessage(m), DIR = 'Policenauts_KR_0.9.1/', OUTZIP = 'Policenauts_KR_0.9.1.zip';
   class Stop extends Error { constructor(code, v) { super(code); this.code = code; this.v = v || {}; } }
   let tick = 0; const prog = (phase, done, total, force) => { const n = Date.now(); if (force || n - tick > 120) { tick = n; post({ t: 'prog', phase, done, total }); } };
   const crcT = new Int32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; crcT[i] = c; }
@@ -66,7 +66,7 @@
       let end = at + size; h.write(head(nm, size, ~c >>> 0, time), { at: 0 }); ent.push({ name: nm, size, crc: ~c >>> 0, at: 0 });
       const put = (name, d) => { const k = ~crc(-1, d) >>> 0, b = head(DIR + name, d.length, k, time); h.write(b, { at: end }); h.write(d, { at: end + b.length }); ent.push({ name: DIR + name, size: d.length, crc: k, at: end }); end += b.length + d.length; };
       put('Policenauts.hdi', o); let extra = 0;
-      put('game.ini', enc.encode('[game]\r\ntitle=폴리스너츠\r\ndisk_c=Policenauts.hdi\r\ncd=Policenauts.ccd\r\nboot_drive=C\r\nmouse=required\r\n'));   // 큐하치 X 가 하드 · CD · 마우스를 바로 알아보게
+      put('game.ini', enc.encode('[game]\r\ntitle=폴리스너츠 0.9.1\r\ndisk_c=Policenauts.hdi\r\ncd=Policenauts.ccd\r\nboot_drive=C\r\nmouse=required\r\n'));   // 큐하치 X 가 하드 · CD · 마우스를 바로 알아보게
       if (got.ccd && got.sub) { const x = await whole(got.ccd), y = await whole(got.sub); if (sha(x) === man.ccd && sha(y) === man.sub) { put('Policenauts.ccd', x); put('Policenauts.sub', y); extra = 1; } }
       const cs = end; for (const e of ent) { const b = cent(e, time); h.write(b, { at: end }); end += b.length; }
       const z = new Uint8Array(22), v = new DataView(z.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, ent.length, true); v.setUint16(10, ent.length, true); v.setUint32(12, end - cs, true); v.setUint32(16, cs, true); h.write(z, { at: end }); end += 22; h.truncate(end); h.flush(); h.close();
