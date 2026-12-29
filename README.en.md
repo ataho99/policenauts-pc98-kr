@@ -53,16 +53,17 @@ Files are read inside your browser and are never uploaded. Only the number of bu
 
 There is no disk to insert by hand. Do not keep the original CD or another hard disk image in the same folder, and do not delete `game.ini`. After saving in the game, leave with **To main menu** in the app.
 
-### Coming from 0.9.0?
+### Keeping your saves from 0.9.0
 
-With Kyuhachi X 0.8.3 or later you can move your saves to the new version. Copy **every file** from the new zip over the ones in your Policenauts folder, pick the game, and follow these steps.
+If you are starting over, skip this. Add the new folder to the games folder separately and play.
 
-1. Take your saves out with **Save data > Files on disk > Take out all changed files**.
-2. Choose **This game > Reset disks (deletes saves)**. **This deletes the saves made inside the game, so check that step 1 worked first.**
-3. Put the files back in **Files on disk**.
-4. Start the game with **From start** and load your save inside the game. Do not choose **Continue** for a place saved before the move: it brings the old disk back, and the saves you moved will not be there.
+To carry on from your saves, take them out and put them back into the new version with Kyuhachi X 0.8.3 or later.
 
-To start over instead, add the new folder next to the old one. Your old folder and its saves stay as they are.
+1. **Take the saves out**: pick Policenauts and choose **Save data > Files on disk > Take out all changed files**. It should say how many files were taken out. If it says 0, stop here.
+2. **Copy the new files**: copy every newly built file over the ones in your Policenauts folder.
+3. **Switch to the new version**: choose **This game > Reset disks (deletes saves)**. This deletes the saves on the disk.
+4. **Put the saves back**: in **Files on disk**, pick a file starting with `PNAUTS.SV` and put back everything taken out that day.
+5. **Load**: start the game with **From start**, then choose your save from the continue item on the game's own title screen. Do not use **Continue** in the app: it goes back to 0.9.0.
 
 Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tested.
 
