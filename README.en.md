@@ -55,9 +55,11 @@ There is no disk to insert by hand. Do not keep the original CD or another hard 
 
 ### Keeping your saves from 0.9.0
 
+A console game keeps its saves apart from the ROM. A PC-98 game keeps them on the same hard disk image as the game itself, so they do not carry over when you switch to a new version. Kyuhachi X can take the saves out and put them back into the new one.
+
 If you are starting over, skip this. Add the new folder to the games folder separately and play.
 
-To carry on from your saves, take them out and put them back into the new version with Kyuhachi X 0.8.3 or later.
+To carry on from your saves, follow these steps in Kyuhachi X 0.8.3 or later.
 
 1. **Take the saves out**: pick Policenauts and choose **Save data > Files on disk > Take out all changed files**. It should say how many files were taken out. If it says 0, stop here.
 2. **Copy the new files**: copy every newly built file over the ones in your Policenauts folder.
@@ -76,7 +78,7 @@ Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tes
 | Display | 640×400, 16 colours |
 | Voices | PC-9801-86 sound board |
 | Controls | Mouse |
-| Saves | Stored inside the hard disk image |
+| Saves | Stored inside the hard disk image (Kyuhachi X can take them out and put them back) |
 
 ## If something goes wrong
 
