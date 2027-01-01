@@ -10,7 +10,7 @@ The script, the menus, and timed subtitles for the voice acting.
 
 [한국어](README.md) · English
 
-![Voice subtitles](docs/img/0.9.1_음성자막_전언듣기.png)
+![Voice subtitles](docs/img/0.9.2_음성자막_전언듣기.png)
 
 **[▶ Build it in your browser](https://ataho99.github.io/policenauts-pc98-kr/)**
 
@@ -28,19 +28,22 @@ The script, the menus, and timed subtitles for the voice acting.
 ## What is translated
 
 - The script (more than 15,000 sentences), name tags, menus and choices
-- Subtitles for scenes that only had speech in the original: 5,056 lines across 1,150 voice clips. Version 0.9.0 was missing them in the shootouts, the chase and the final fight; 0.9.1 fills those in
+- Subtitles for scenes that only had speech in the original: 5,056 lines across 1,150 voice clips
 - The opening: credits are redrawn in Korean, and newspaper headlines appear in Korean below the picture
+- The ending: the full cast and staff roll is in Korean
+- Auto mode for the shootouts: press Space and the game aims and fires for you. See [Auto mode](#auto-mode-for-shootouts)
 
 | | |
 |---|---|
-| ![Chase](docs/img/0.9.1_추격.png) | ![EMPS](docs/img/0.9.1_EMPS.png) |
+| ![Auto mode](docs/img/0.9.2_자동진행.png) | ![Bomb disposal](docs/img/0.9.2_폭탄해체.png) |
+| ![Shootout subtitles](docs/img/0.9.2_총격.png) | ![EMPS](docs/img/0.9.2_EMPS.png) |
 
 ## Build
 
 **The hard disk and the CD belong together. Always use both files made by the patcher.**
 
 1. Open the [build page](https://ataho99.github.io/policenauts-pc98-kr/) in Chrome or Edge on a PC.
-2. Add the two original zip files, `Policenauts [CD].zip` and `Policenauts [HD] [for Neko Project II].zip`. The extracted `.img` and `.hdi` work too.
+2. Add the two original zip files, `Policenauts [CD].zip` and `Policenauts [HD] [for Neko Project II].zip`. If you add extracted files, include the `.ccd` and `.sub` along with the `.img` and `.hdi`.
 3. Press “Build the game” and save the finished zip (676 MB).
 
 Files are read inside your browser and are never uploaded. Only the number of builds is counted. About 1.5 GB of free disk space is needed.
@@ -53,7 +56,15 @@ Files are read inside your browser and are never uploaded. Only the number of bu
 
 There is no disk to insert by hand. Do not keep the original CD or another hard disk image in the same folder, and do not delete `game.ini`. After saving in the game, leave with **To main menu** in the app.
 
-### Keeping your saves from 0.9.0
+### Auto mode for shootouts
+
+If a shootout or the chase is too hard, press **Space**. The game aims and fires for you. With Kyuhachi X's default gamepad layout it is the right one of the four face buttons (Xbox B, PlayStation Circle).
+
+- While it is on, `AUTO` is shown to the right of the LIFE bar, and it stays on for the next shootout.
+- It is off at first. Press Space again, move the mouse a long way, or press the left mouse button to turn it off.
+- Bomb disposal, the shooting range and the escape that follows one of the shootouts still have to be played by hand.
+
+### Keeping your saves from an earlier version
 
 A console game keeps its saves apart from the ROM. A PC-98 game keeps them on the same hard disk image as the game itself, so they do not carry over when you switch to a new version. Kyuhachi X can take the saves out and put them back into the new one.
 
@@ -65,7 +76,7 @@ To carry on from your saves, follow these steps in Kyuhachi X 0.8.3 or later.
 2. **Copy the new files**: copy every newly built file over the ones in your Policenauts folder.
 3. **Switch to the new version**: choose **This game > Reset disks (deletes saves)**. This deletes the saves on the disk.
 4. **Put the saves back**: in **Files on disk**, pick a file starting with `PNAUTS.SV` and put back everything taken out that day.
-5. **Load**: start the game with **From start**, then choose your save from the continue item on the game's own title screen. Do not use **Continue** in the app: it goes back to 0.9.0.
+5. **Load**: start the game with **From start**, then choose your save from the continue item on the game's own title screen. Do not use **Continue** in the app: it goes back to the earlier version.
 
 Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tested.
 
@@ -77,7 +88,7 @@ Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tes
 | Play | Kyuhachi X 0.8.3 or later (Windows, Android) |
 | Display | 640×400, 16 colours |
 | Voices | PC-9801-86 sound board |
-| Controls | Mouse |
+| Controls | Mouse; Space for auto mode in shootouts |
 | Saves | Stored inside the hard disk image (Kyuhachi X can take them out and put them back) |
 
 ## If something goes wrong
@@ -94,8 +105,8 @@ Subtitles were timed and tested in Kyuhachi X. Other emulators have not been tes
 |---|---|---|
 | Original CD `Policenauts.img` | 629,421,072 | `56c1c2f5d4fdbcb7e282da37842bb854e7d53a38` |
 | Original hard disk `Policenauts [for Neko Project II].hdi` | 20,955,136 | `d061ceec64e4d4b55cd89d16086aea8376dc7e52` |
-| Korean CD `Policenauts.img` | 629,421,072 | `7b471e28f396719e703d27a06dd4091f3ffc4c35` |
-| Korean hard disk `Policenauts.hdi` | 20,955,136 | `5221bf499cbc779b8615929a58c45351d8dbae1c` |
+| Korean CD `Policenauts.img` | 629,421,072 | `b21694c5713e2fcba57d048cc268eea0b5517f76` |
+| Korean hard disk `Policenauts.hdi` | 20,955,136 | `7665904bacb0c25ec48509598ed902a285640b35` |
 
 ## Typeface and rights
 
